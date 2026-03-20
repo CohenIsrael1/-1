@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SrulLogic | Keyboard Elite ⚡</title>
+    
+    <meta name="description" content="הפתרון המושלם למקלדת הפוכה! SrulLogic Elite הופך טקסט שנכתב בטעות באנגלית לעברית ולהיפך.">
+    <meta name="keywords" content="מקלדת הפוכה, הפוך מקלדת, עברית לאנגלית, אנגלית לעברית, SrulLogic">
+
+    <style>
+        :root {
+            --bg: #f3f4f6; --card: #ffffff; --text: #1f2937; --border: #e5e7eb;
+            --primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --input-bg: #ffffff; --shadow: rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text);
+            min-height: 100vh; margin: 0; display: flex; justify-content: center; align-items: center;
+        }
+        .card {
+            background: var(--card); border: 1px solid var(--border); padding: 2.5rem; border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px var(--shadow); width: 100%; max-width: 450px; text-align: center;
+        }
+        .logo-container {
+            width: 85px; height: 85px; margin: 0 auto 1.5rem; border-radius: 18px;
+            background: #fff; box-shadow: 0 4px 10px var(--shadow); overflow: hidden;
+            display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);
+        }
+        .logo-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-size: 2rem; margin: 0; background: var(--primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        .brand-sub { font-size: 0.75rem; letter-spacing: 1.5px; color: #6366f1; text-transform: uppercase; font-weight: 700; margin-bottom: 1.5rem; }
+
+        .mode-selector { display: flex; background: #f3f4f6; padding: 4px; border-radius: 1rem; margin-bottom: 1rem; position: relative; }
+        .mode-btn { flex: 1; padding: 10px; border: none; background: none; cursor: pointer; font-weight: 700; z-index: 2; color: #6b7280; transition: 0.3s; }
+        .mode-btn.active { color: #fff; }
+        .glider { position: absolute; height: calc(100% - 8px); width: calc(50% - 4px); background: var(--primary); border-radius: 0.8rem; transition: 0.4s ease; z-index: 1; left: 4px; }
+        .manual-mode .glider { transform: translateX(100%); }
+
+        .manual-controls { display: none; gap: 8px; margin-bottom: 1rem; }
+        .manual-mode .manual-controls { display: flex; }
+        .dir-btn { flex: 1; padding: 8px; border: 2px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+        .dir-btn.active { border-color: #6366f1; background: #eef2ff; color: #4f46e5; }
+
+        textarea { width: 100%; height: 90px; padding: 12px; border: 2px solid var(--border); border-radius: 1rem; font-size: 1rem; resize: none; outline: none; box-sizing: border-box; margin-bottom: 10px; font-family: inherit; }
+        textarea:focus { border-color: #6366f1; }
+        
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { padding: 12px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; color: #fff; transition: 0.2s; font-size: 0.9rem; }
+        .btn-copy { background: #10b981; grid-column: span 2; }
+        .btn-wa { background: #22c55e; }
+        .btn-clear { background: #ef4444; }
+        .btn-google { background: #4285f4; grid-column: span 2; }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .footer { margin-top: 2rem; font-size: 0.7rem; color: #9ca3af; }
+    </style>
+</head>
+<body class="auto-mode">
+
+<div class="card">
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo" onerror="this.parentNode.innerHTML='<span style=\'font-size:2rem;font-weight:bold;color:#6366f1\'>S</span>'">
+    </div>
+    
+    <div class="brand-header">
+        <p class="brand-sub">SrulLogic Systems</p>
+        <h1>Keyboard Elite ⚡</h1>
+    </div>
+
+    <div class="mode-selector">
+        <div class="glider"></div>
+        <button class="mode-btn active" id="m-auto" onclick="setMode('auto')">אוטומטי</button>
+        <button class="mode-btn" id="m-manual" onclick="setMode('manual')">ידני</button>
+    </div>
+
+    <div class="manual-controls">
+        <button class="dir-btn active" id="to-he" onclick="setDir('toHe')">En ➔ עברית</button>
+        <button class="dir-btn" id="to-en" onclick="setDir('toEn')">עברית ➔ En</button>
+    </div>
+
+    <textarea id="input" placeholder="הקלדתם במקלדת הפוכה? כתבו כאן..."></textarea>
+    <textarea id="output" readonly placeholder="התוצאה תופיע כאן..."></textarea>
+
+    <div class="btn-grid">
+        <button class="btn btn-copy" onclick="copyText()">📋 העתק תוצאה</button>
+        <button class="btn btn-wa" onclick="shareWA()">WhatsApp</button>
+        <button class="btn btn-clear" onclick="clearAll()">נקה</button>
+        <button class="btn btn-google" onclick="searchG()">🔍 חפש בגוגל</button>
+    </div>
+
+    <p class="footer">© 2026 SrulLogic | פתרון מקצועי למקלדת הפוכה</p>
+</div>
+
+<script>
+    const enHe = {'q':'/','w':'\'','e':'ק','r':'ר','t':'א','y':'ט','u':'ו','i':'ן','o':'ם','p':'פ','a':'ש','s':'ד','d':'ג','f':'כ','g':'ע','h':'י','j':'ח','k':'ל','l':'ך',';':'ף','\'':',','z':'ז','x':'ס','c':'ב','v':'ה','b':'נ','n':'מ','m':'צ',',':'ת','.':'ץ','/':'.'};
+    const heEn = {'/':'q','\'':'w','ק':'e','ר':'r','א':'t','ט':'y','ו':'u','ן':'i','ם':'o','פ':'p','ש':'a','ד':'s','ג':'d','כ':'f','ע':'g','י':'h','ח':'j','ל':'k','ך':'l','ף':';',',':'\'','ז':'z','ס':'x','ב':'c','ה':'v','נ':'b','מ':'n','צ':'m','ת':',','ץ':'.','.':'/'};
+    
+    let currentMode = 'auto';
+    let currentDir = 'toHe';
+
+    const inp = document.getElementById('input');
+    const out = document.getElementById('output');
+
+    inp.addEventListener('input', run);
+
+    function run() {
+        const text = inp.value;
+        if (currentMode === 'auto') {
+            out.value = text.split('').map(c => enHe[c.toLowerCase()] || heEn[c] || c).join('');
+        } else {
+            const map = currentDir === 'toHe' ? enHe : heEn;
+            out.value = text.split('').map(c => map[c.toLowerCase()] || map[c] || c).join('');
+        }
+    }
+
+    function setMode(m) {
+        currentMode = m;
+        document.body.className = m + '-mode';
+        document.getElementById('m-auto').classList.toggle('active', m === 'auto');
+        document.getElementById('m-manual').classList.toggle('active', m === 'manual');
+        run();
+    }
+
+    function setDir(d) {
+        currentDir = d;
+        document.getElementById('to-he').classList.toggle('active', d === 'toHe');
+        document.getElementById('to-en').classList.toggle('active', d === 'toEn');
+        run();
+    }
+
+    function copyText() {
+        if (!out.value) return;
+        navigator.clipboard.writeText(out.value);
+        alert("הטקסט הועתק! ✅");
+    }
+
+    function clearAll() { inp.value = ''; out.value = ''; }
+    function shareWA() { if(out.value) window.open(`https://wa.me/?text=${encodeURIComponent(out.value)}`); }
+    function searchG() { if(out.value) window.open(`https://www.google.com/search?q=${encodeURIComponent(out.value)}`); }
+</script>
+</body>
+</html>
